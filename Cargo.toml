@@ -1,0 +1,47 @@
+[package]
+name = "ohsnap"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "OhSnap! A crash-safe, deduplicating, snapshotting filesystem in Rust (FUSE)."
+license = "MIT"
+readme = "README.md"
+keywords = ["filesystem", "fuse", "deduplication", "snapshots", "wal"]
+categories = ["filesystem", "command-line-utilities"]
+
+[lib]
+name = "ohsnap"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ohsnap"
+path = "src/main.rs"
+
+[features]
+default = ["fuse"]
+# The FUSE mount layer. Everything else (CLI put/cat/ls, snapshots, scrub...)
+# works without it, so you can build on machines with no FUSE at all:
+#   cargo build --no-default-features
+fuse = ["dep:fuser", "dep:libc"]
+
+[dependencies]
+blake3 = "1.8"
+crc32fast = "1.4"
+clap = { version = "4.5", features = ["derive"] }
+fuser = { version = "0.19", default-features = false, optional = true }
+libc = { version = "0.2", optional = true }
+
+[dev-dependencies]
+proptest = "1.5"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+tempfile = "3"
+
+[[bench]]
+name = "throughput"
+harness = false
+
+[profile.release]
+debug = 1
+
+[profile.test]
+opt-level = 1

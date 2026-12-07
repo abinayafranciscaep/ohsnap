@@ -1,0 +1,8 @@
+target
+fuzz/target
+fuzz/corpus
+fuzz/artifacts
+.git
+*.zip
+demo-store
+demo-mnt

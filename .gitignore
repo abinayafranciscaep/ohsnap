@@ -1,0 +1,12 @@
+/target
+/fuzz/target
+/fuzz/corpus
+/fuzz/artifacts
+/fuzz/coverage
+# demo leftovers
+/demo-store
+/demo-mnt
+*.swp
+.DS_Store
+.idea/
+.vscode/
