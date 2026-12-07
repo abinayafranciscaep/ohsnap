@@ -12,7 +12,8 @@ fi
 STORE=demo-store
 MNT=demo-mnt
 cleanup() {
-fusermount3 -u "$MNT" 2>/dev/null || fusermount -u "$MNT" 2>/dev/null || umount "$MNT" 2>/dev/null || umount -l "$MNT" 2>/dev/null || true  wait 2>/dev/null || true
+fusermount3 -u "$MNT" 2>/dev/null || fusermount -u "$MNT" 2>/dev/null || umount "$MNT" 2>/dev/null || umount -l "$MNT" 2>/dev/null || true  
+wait 2>/dev/null || true
   rm -rf "$STORE" "$MNT"
 }
 trap cleanup EXIT
