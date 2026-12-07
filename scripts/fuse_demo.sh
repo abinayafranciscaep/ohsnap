@@ -36,6 +36,7 @@ ls -la "$MNT/projects" "$MNT/projects/app"
 cmp "$MNT/projects/data.bin" "$MNT/projects/data-copy.bin" && echo "copy is identical"
 
 echo "== unmount, then look at it from the CLI"
-fusermount3 -u "$MNT" 2>/dev/null || fusermount -u "$MNT" 2>/dev/null || umount "$MNT" 2>/dev/null || umount -l "$MNT"wait
+fusermount3 -u "$MNT" 2>/dev/null || fusermount -u "$MNT" 2>/dev/null || umount "$MNT" 2>/dev/null || umount -l "$MNT"
+wait
 $OHSNAP stats "$STORE"
 $OHSNAP scrub "$STORE"
